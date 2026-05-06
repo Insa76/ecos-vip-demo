@@ -1,0 +1,817 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  background: radial-gradient(circle at center, #020617, #000);
+  color: white;
+}
+
+/* =========================
+   APP ROOT
+========================= */
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   GENERIC SCREEN
+========================= */
+
+.landing-demo,
+.ticket-screen,
+.wallet-screen,
+.validator-screen {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  text-align: center;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.primary-btn {
+  margin-top: 20px;
+  padding: 16px 28px;
+  border-radius: 30px;
+  border: none;
+  background: #16a34a;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   LANDING
+========================= */
+
+.landing-demo h1 {
+  font-size: 48px;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px #00ffd0;
+}
+
+.landing-demo p {
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.demo-sub {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+/* =========================
+   TICKET
+========================= */
+
+.ticket-card {
+  background: #111827;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.ticket-card h1 {
+  margin-bottom: 10px;
+}
+
+.ticket-user {
+  margin: 20px 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* =========================
+   WALLET
+========================= */
+
+.wallet-card {
+  background: #111827;
+  padding: 30px;
+  border-radius: 24px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+}
+
+.wallet-user {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.wallet-balance {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.wallet-status {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+/* =========================
+   VALIDATOR
+========================= */
+
+.scan-btn {
+  padding: 20px 40px;
+  font-size: 18px;
+  border-radius: 40px;
+  border: none;
+  background: #9333ea;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================
+   RESULT SCREEN (WOW)
+========================= */
+
+.validator-result {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 28px;
+  text-align: center;
+}
+
+.validator-result.success {
+  background: radial-gradient(circle, #00ff88, #064e3b);
+}
+
+.validator-result.exit {
+  background: radial-gradient(circle, #ff4d4d, #7f1d1d);
+}
+
+el.querySelector("#consumeBtn").onclick = () => {
+  navigate("consume")
+}
+
+/* =========================
+   CONSUME PREMIUM
+========================= */
+
+.consume-container {
+  text-align: center;
+}
+
+.consume-sub {
+  opacity: 0.6;
+  margin-bottom: 20px;
+}
+
+.consume-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.consume-card-item {
+  background: #111827;
+  padding: 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.consume-card-item:hover {
+  transform: scale(1.05);
+  background: #1f2937;
+}
+
+.consume-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.consume-name {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.consume-price {
+  font-weight: bold;
+}
+
+/* =========================
+   CONFIRM
+========================= */
+
+.consume-confirm {
+  text-align: center;
+}
+
+.confirm-price {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+.confirm-sub {
+  opacity: 0.6;
+  margin-bottom: 20px;
+}
+
+.secondary-btn {
+  margin-top: 10px;
+  padding: 12px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #374151;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================
+   NARRATION OVERLAY
+========================= */
+
+.narration-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+
+  animation: fadeIn 0.4s ease;
+}
+
+.narration-overlay.hide {
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.narration-text {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* =========================
+   SCANNER EXPERIENCE
+========================= */
+
+.scanner-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.scanner-core {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #7c3aed, #4c1d95);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 0 40px rgba(124,58,237,0.6),
+    0 0 80px rgba(124,58,237,0.4);
+}
+
+.scanner-ring {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.1);
+
+  animation: rotateRing 8s linear infinite;
+}
+
+.scanner-pulse {
+  position: absolute;
+  inset: -20px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,0.2);
+
+  animation: pulseScan 2s infinite;
+}
+
+.scanner-text {
+  z-index: 2;
+  font-size: 18px;
+  text-align: center;
+  width: 120px;
+  line-height: 1.4;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes pulseScan {
+
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+
+  70% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rotateRing {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   CINEMATIC BACKGROUND
+========================= */
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, #0f172a, #020617 60%, #000);
+}
+
+/* =========================
+   LANDING LAYOUT
+========================= */
+
+.landing-demo {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cinematic-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================
+   CINEMATIC CONTENT
+========================= */
+
+.cinematic-content {
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================
+   GLOW ORBS
+========================= */
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.45;
+  animation: glowFloat 12s ease-in-out infinite;
+}
+
+.glow-1 {
+  width: 400px;
+  height: 400px;
+  background: #7c3aed;
+  top: -120px;
+  left: -100px;
+}
+
+.glow-2 {
+  width: 300px;
+  height: 300px;
+  background: #00ffd0;
+  bottom: -80px;
+  right: -80px;
+
+  animation-delay: 2s;
+}
+
+.glow-3 {
+  width: 220px;
+  height: 220px;
+  background: #2563eb;
+  top: 40%;
+  right: 20%;
+
+  animation-delay: 4s;
+}
+
+/* =========================
+ PARTICLES
+========================= */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.8);
+
+  animation: particleFloat linear infinite;
+}
+
+.particle:nth-child(1) {
+  left: 10%;
+  animation-duration: 12s;
+  animation-delay: 1s;
+}
+
+.particle:nth-child(2) {
+  left: 20%;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+
+.particle:nth-child(3) {
+  left: 30%;
+  animation-duration: 10s;
+  animation-delay: 3s;
+}
+
+.particle:nth-child(4) {
+  left: 40%;
+  animation-duration: 18s;
+  animation-delay: 4s;
+}
+
+.particle:nth-child(5) {
+  left: 50%;
+  animation-duration: 14s;
+  animation-delay: 5s;
+}
+
+.particle:nth-child(6) {
+  left: 60%;
+  animation-duration: 20s;
+  animation-delay: 1s;
+}
+
+.particle:nth-child(7) {
+  left: 70%;
+  animation-duration: 13s;
+  animation-delay: 2s;
+}
+
+.particle:nth-child(8) {
+  left: 80%;
+  animation-duration: 16s;
+  animation-delay: 3s;
+}
+
+.particle:nth-child(9) {
+  left: 90%;
+  animation-duration: 11s;
+  animation-delay: 4s;
+}
+
+.particle:nth-child(10) {
+  left: 15%;
+  animation-duration: 17s;
+  animation-delay: 5s;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes glowFloat {
+
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-30px) translateX(20px) scale(1.1);
+  }
+
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+}
+
+@keyframes particleFloat {
+
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   CONTENT ENHANCEMENT
+========================= */
+
+.landing-demo h1 {
+  font-size: 72px;
+  letter-spacing: 10px;
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.2),
+    0 0 60px rgba(0,255,208,0.4);
+}
+
+.landing-demo p {
+  margin-top: 10px;
+  margin-bottom: 30px;
+  opacity: 0.7;
+  letter-spacing: 4px;
+}
+
+.primary-btn {
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 10px 40px rgba(0,255,208,0.2),
+    inset 0 0 10px rgba(255,255,255,0.1);
+}
+
+.particle:nth-child(1)  { left: 5%;  animation-duration: 14s; animation-delay: 0s; }
+.particle:nth-child(2)  { left: 12%; animation-duration: 18s; animation-delay: 1s; }
+.particle:nth-child(3)  { left: 20%; animation-duration: 12s; animation-delay: 2s; }
+.particle:nth-child(4)  { left: 28%; animation-duration: 20s; animation-delay: 3s; }
+.particle:nth-child(5)  { left: 36%; animation-duration: 16s; animation-delay: 1s; }
+.particle:nth-child(6)  { left: 44%; animation-duration: 15s; animation-delay: 4s; }
+.particle:nth-child(7)  { left: 52%; animation-duration: 19s; animation-delay: 2s; }
+.particle:nth-child(8)  { left: 60%; animation-duration: 13s; animation-delay: 5s; }
+.particle:nth-child(9)  { left: 68%; animation-duration: 17s; animation-delay: 1s; }
+.particle:nth-child(10) { left: 76%; animation-duration: 15s; animation-delay: 3s; }
+.particle:nth-child(11) { left: 84%; animation-duration: 18s; animation-delay: 0s; }
+.particle:nth-child(12) { left: 92%; animation-duration: 14s; animation-delay: 2s; }
+
+.pos-nav {
+  position: relative;
+  z-index: 200;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.pos-dashboard-btn {
+  background: linear-gradient(45deg,#00ffcc,#00bfff);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(0,255,204,.6);
+  transition: .2s ease;
+}
+
+.pos-dashboard-btn:hover {
+  transform: scale(1.05);
+}
+
+.ai-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,255,204,.2);
+  padding: 6px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,255,204,.6);
+}
+
+.stage-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+}
+
+.stage-overlay.hidden {
+  display: none;
+  pointer-events: none; /* 🔥 IMPORTANTE */
+}
+
+.stage-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle,#00ffcc,#000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: overlayFade .3s ease;
+  z-index: 10;
+}
+
+.stage-overlay-content h1 {
+  font-size: 80px;
+  text-shadow: 0 0 40px #00ffcc;
+}
+
+@keyframes overlayFade {
+  from { opacity:0 }
+  to { opacity:1 }
+}
+
+.hidden {
+  display: none;
+}
+
+.pos-mainstage {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #1e1b4b, #000);
+  color: white;
+  overflow: hidden;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ===============================
+   LASER BACKGROUND
+================================= */
+
+.laser-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes laserMove {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+.stage-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stage-header h2 {
+  letter-spacing: 3px;
+  font-weight: 600;
+  text-shadow: 0 0 15px rgba(255,255,255,.4);
+}
+
+.stage-balance {
+  font-size: 20px;
+}
+
+/* ===============================
+   GRID
+================================= */
+
+.stage-grid {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+  gap: 25px;
+}
+
+.stage-card {
+  border: 2px solid hsl(var(--hue),80%,50%);
+  border-radius: 24px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: all .3s ease;
+  box-shadow: 0 0 20px hsl(var(--hue),80%,50%,0.4);
+}
+
+.stage-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 40px hsl(var(--hue),80%,50%,0.8);
+}
+
+.stage-card-name {
+  font-size: 14px;
+  opacity: .7;
+}
+
+.stage-card-price {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* ===============================
+   FOOTER
+================================= */
+
+.stage-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stage-total span {
+  display: block;
+  font-size: 56px;
+  font-weight: 800;
+  text-shadow: 0 0 25px #fff;
+}
+
+.stage-charge {
+  padding: 18px 50px;
+  border-radius: 50px;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(90deg,#ff00cc,#3333ff);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff00cc;
+  transition: all .3s ease;
+}
+
+.stage-charge:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 60px #ff00cc;
+}
