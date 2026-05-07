@@ -12,6 +12,14 @@ export function Wallet() {
   el.innerHTML = `
     <div class="wallet-card">
 
+      <p>
+        SALON CONVENCIONES GALA 
+      </p>
+
+      <p>
+        20 DE OCTUBRE, 2026
+      </p>
+
       <h1>Gastón Martina</h1>
 
       <div class="wallet-user">

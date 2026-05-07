@@ -2,7 +2,7 @@ import { Landing } from "./screens/landing.js"
 import { Ticket } from "./screens/ticket.js"
 import { Wallet } from "./screens/wallet.js"
 import { Validator } from "./screens/validator.js"
-import { Consume } from "./screens/consume1.js"
+import { Consume } from "./screens/consume.js"
 
 const routes = {
   "": Landing,

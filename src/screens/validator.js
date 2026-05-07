@@ -17,6 +17,7 @@ export function Validator() {
 
         <span class="scanner-text">
           Escaneando pulsera...
+          Bienvenido
         </span>
       </div>
 

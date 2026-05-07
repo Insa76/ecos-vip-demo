@@ -67,49 +67,94 @@ function stepConsume() {
 
   navigate("consume")
 
-  showNarration("Consumo cashless habilitado")
+  showNarration(
+    "Consumo cashless habilitado",
+    3000
+  )
 
-  setTimeout(() => {
-    simulatePurchase()
-  }, 3000)
-}
-
-function simulatePurchase() {
-
-  const price = 4500
-  const name = "Trago VIP"
-
-  demoState.balance -= price
-  demoState.lastPurchase = name
-
-  showNarration("Procesando pago...")
-  showFakePayment()
-
-  setTimeout(stepFinalWallet, 4000)
-}
-
-function showFakePayment() {
-
-  const el = document.getElementById("app")
-
-  el.innerHTML = `
-    <div class="payment-success">
-      <h1>✔ PAGO REALIZADO</h1>
-      <p>Trago VIP</p>
-    </div>
-  `
-}
-
-function stepFinalWallet() {
+  function stepFinalWallet() {
 
   navigate("wallet")
 
-  showNarration("Toda la experiencia en una sola pulsera", 4000)
+  showNarration(
+    "Toda la experiencia en una sola pulsera",
+    4500
+  )
+
+  /* =========================
+     HOLD FINAL SCREEN
+  ========================= */
 
   setTimeout(() => {
-    restartDemo()
-  }, 5000)
+
+    cinematicRestart()
+
+  }, 6500)
 }
+
+  /* =========================
+     WAIT FULL RENDER
+  ========================= */
+
+  setTimeout(() => {
+
+    const waitForCards = setInterval(() => {
+
+      const firstCard =
+        document.querySelector(".stage-card")
+
+      if (!firstCard) return
+
+      clearInterval(waitForCards)
+
+      /* =========================
+         SHOW EXPERIENCE
+      ========================= */
+
+      setTimeout(() => {
+
+        firstCard.click()
+
+      }, 4000)
+
+      /* =========================
+         PAY LATER
+      ========================= */
+
+      setTimeout(() => {
+
+        showNarration(
+          "Pago instantáneo con pulsera",
+          2500
+        )
+
+      }, 6500)
+
+      setTimeout(() => {
+
+        const payBtn =
+          document.querySelector("#chargeBtn")
+
+        if (payBtn)
+          payBtn.click()
+
+      }, 9000)
+
+    }, 300)
+
+  }, 1200)
+
+  /* =========================
+     FINAL WALLET
+  ========================= */
+
+  setTimeout(() => {
+
+    stepFinalWallet()
+
+  }, 17000)
+}
+
 
 function restartDemo() {
 
@@ -118,4 +163,26 @@ function restartDemo() {
   setTimeout(() => {
     startDemoFlow()
   }, 2800)
+}
+
+function cinematicRestart() {
+
+  const app = document.getElementById("app")
+
+  app.classList.add("demo-fadeout")
+
+  showNarration(
+    "Reiniciando experiencia...",
+    2500
+  )
+
+  setTimeout(() => {
+
+    location.hash = ""
+
+    app.classList.remove("demo-fadeout")
+
+    startDemoFlow()
+
+  }, 3200)
 }

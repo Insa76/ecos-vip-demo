@@ -601,121 +601,68 @@ body {
     inset 0 0 10px rgba(255,255,255,0.1);
 }
 
-.particle:nth-child(1)  { left: 5%;  animation-duration: 14s; animation-delay: 0s; }
-.particle:nth-child(2)  { left: 12%; animation-duration: 18s; animation-delay: 1s; }
-.particle:nth-child(3)  { left: 20%; animation-duration: 12s; animation-delay: 2s; }
-.particle:nth-child(4)  { left: 28%; animation-duration: 20s; animation-delay: 3s; }
-.particle:nth-child(5)  { left: 36%; animation-duration: 16s; animation-delay: 1s; }
-.particle:nth-child(6)  { left: 44%; animation-duration: 15s; animation-delay: 4s; }
-.particle:nth-child(7)  { left: 52%; animation-duration: 19s; animation-delay: 2s; }
-.particle:nth-child(8)  { left: 60%; animation-duration: 13s; animation-delay: 5s; }
-.particle:nth-child(9)  { left: 68%; animation-duration: 17s; animation-delay: 1s; }
-.particle:nth-child(10) { left: 76%; animation-duration: 15s; animation-delay: 3s; }
-.particle:nth-child(11) { left: 84%; animation-duration: 18s; animation-delay: 0s; }
-.particle:nth-child(12) { left: 92%; animation-duration: 14s; animation-delay: 2s; }
 
-.pos-nav {
-  position: relative;
-  z-index: 200;
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 10px;
-}
-
-.pos-dashboard-btn {
-  background: linear-gradient(45deg,#00ffcc,#00bfff);
-  border: none;
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 0 20px rgba(0,255,204,.6);
-  transition: .2s ease;
-}
-
-.pos-dashboard-btn:hover {
-  transform: scale(1.05);
-}
-
-.ai-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.ai-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0,255,204,.2);
-  padding: 6px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0,255,204,.6);
-}
-
-.stage-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 500;
-}
-
-.stage-overlay.hidden {
-  display: none;
-  pointer-events: none; /* 🔥 IMPORTANTE */
-}
-
-.stage-overlay {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle,#00ffcc,#000);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: overlayFade .3s ease;
-  z-index: 10;
-}
-
-.stage-overlay-content h1 {
-  font-size: 80px;
-  text-shadow: 0 0 40px #00ffcc;
-}
-
-@keyframes overlayFade {
-  from { opacity:0 }
-  to { opacity:1 }
-}
-
-.hidden {
-  display: none;
-}
+/* ===============================
+   BAR EXPERIENCE
+================================= */
 
 .pos-mainstage {
+
   position: relative;
+
   min-height: 100vh;
-  background: radial-gradient(circle at center, #1e1b4b, #000);
+
+  background:
+    radial-gradient(circle at top, #1e1b4b, #020617 60%, #000);
+
   color: white;
+
   overflow: hidden;
-  padding: 40px;
+
+  padding: 28px;
+
   display: flex;
   flex-direction: column;
-  gap: 30px;
+
+  gap: 20px;
 }
 
 /* ===============================
-   LASER BACKGROUND
+   LASER BG
 ================================= */
 
 .laser-bg {
   position: absolute;
   inset: 0;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255,0,204,0.08),
+      rgba(0,255,255,0.05),
+      rgba(124,58,237,0.08)
+    );
+
+  background-size: 300% 300%;
+
+  animation: laserMove 10s ease infinite;
+
   z-index: 0;
-  pointer-events: none;
 }
 
 @keyframes laserMove {
-  0% { background-position: 0% 50% }
-  50% { background-position: 100% 50% }
-  100% { background-position: 0% 50% }
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 /* ===============================
@@ -724,20 +671,47 @@ body {
 
 .stage-header {
   position: relative;
-  z-index: 2;
+  z-index: 5;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .stage-header h2 {
+
+  font-size: 22px;
+
   letter-spacing: 3px;
-  font-weight: 600;
-  text-shadow: 0 0 15px rgba(255,255,255,.4);
+
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.2),
+    0 0 40px rgba(0,255,204,0.3);
+}
+
+.stage-active {
+  display: block;
+  margin-top: 10px;
+
+  opacity: 0.7;
+  font-size: 13px;
+  letter-spacing: 2px;
+
+  color: #00ffcc;
 }
 
 .stage-balance {
-  font-size: 20px;
+  text-align: right;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.stage-balance strong {
+  display: block;
+  margin-top: 5px;
+
+  font-size: 28px;
+  color: white;
 }
 
 /* ===============================
@@ -746,37 +720,94 @@ body {
 
 .stage-grid {
   position: relative;
-  z-index: 2;
+  z-index: 5;
+
   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
-  gap: 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
 }
 
 .stage-card {
-  border: 2px solid hsl(var(--hue),80%,50%);
-  border-radius: 24px;
-  padding: 25px;
-  backdrop-filter: blur(10px);
-  background: rgba(255,255,255,0.05);
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 1px solid
+    rgba(255,255,255,0.08);
+
+  border-radius: 26px;
+
+  padding: 15px 22px;
+
+  backdrop-filter: blur(20px);
+
+  background:
+    rgba(255,255,255,0.05);
+
   cursor: pointer;
-  transition: all .3s ease;
-  box-shadow: 0 0 20px hsl(var(--hue),80%,50%,0.4);
+
+  transition: all .4s ease;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 0 30px
+    rgba(255,255,255,0.04);
 }
 
 .stage-card:hover {
-  transform: translateY(-10px) scale(1.05);
-  box-shadow: 0 0 40px hsl(var(--hue),80%,50%,0.8);
+
+  transform:
+    translateX(10px)
+    scale(1.02);
+
+  border-color:
+    hsl(var(--hue),80%,60%);
+
+  box-shadow:
+    0 0 40px
+    hsl(var(--hue),80%,50%,0.25);
+}
+
+.stage-card::before {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.12),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+.stage-card-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
 }
 
 .stage-card-name {
-  font-size: 14px;
-  opacity: .7;
+  font-size: 15px;
+  opacity: .75;
+  letter-spacing: 2px;
 }
 
 .stage-card-price {
-  font-size: 28px;
-  font-weight: 700;
+  margin-top: 15px;
+
+  font-size: 34px;
+  font-weight: 800;
 }
 
 /* ===============================
@@ -785,33 +816,255 @@ body {
 
 .stage-footer {
   position: relative;
-  z-index: 2;
+  z-index: 5;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
+.stage-total {
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
 .stage-total span {
   display: block;
-  font-size: 56px;
+
+  margin-top: 10px;
+
+  font-size: 64px;
   font-weight: 800;
-  text-shadow: 0 0 25px #fff;
+
+  text-shadow:
+    0 0 30px rgba(255,255,255,0.4);
 }
 
 .stage-charge {
-  padding: 18px 50px;
-  border-radius: 50px;
+  padding: 20px 30px;
+
+  border-radius: 999px;
   border: none;
-  font-size: 20px;
+
+  font-size: 18px;
   font-weight: 700;
-  background: linear-gradient(90deg,#ff00cc,#3333ff);
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff00cc,
+      #7c3aed,
+      #00bfff
+    );
+
   color: white;
+
   cursor: pointer;
-  box-shadow: 0 0 25px #ff00cc;
-  transition: all .3s ease;
+
+  transition: .4s ease;
+
+  box-shadow:
+    0 0 30px rgba(255,0,204,.4);
 }
 
 .stage-charge:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 60px #ff00cc;
+
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 60px rgba(255,0,204,.7);
+}
+
+/* ===============================
+   OVERLAYS
+================================= */
+
+.stage-overlay.hidden,
+.scan-overlay.hidden {
+  display: none !important;
+}
+
+.stage-overlay,
+.scan-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  backdrop-filter: blur(20px);
+}
+
+.stage-overlay {
+  background:
+    radial-gradient(circle,#00ffcc,#000);
+}
+
+.stage-overlay-content {
+  text-align: center;
+}
+
+.stage-overlay-content h1 {
+  font-size: 72px;
+
+  text-shadow:
+    0 0 40px #00ffcc;
+}
+
+.stage-overlay-content p {
+  margin-top: 20px;
+
+  font-size: 24px;
+  opacity: 0.8;
+}
+
+/* ===============================
+   PARTICLES
+================================= 
+
+.particle {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 999px;
+
+  background: white;
+
+  animation: particleExplode 1.8s ease forwards;
+}
+
+@keyframes particleExplode {
+
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      translateY(-120px)
+      scale(1.5);
+
+    opacity: 0;
+  }
+}*/
+
+/* ===============================
+   BAR GLOWS
+================================= */
+
+.glow-bar-1,
+.glow-bar-2 {
+  position: absolute;
+  border-radius: 999px;
+
+  filter: blur(100px);
+
+  opacity: 0.25;
+
+  animation: glowMove 12s ease-in-out infinite;
+}
+
+.glow-bar-1 {
+
+  width: 350px;
+  height: 350px;
+
+  background: #7c3aed;
+
+  top: -100px;
+  left: -100px;
+}
+
+.glow-bar-2 {
+
+  width: 280px;
+  height: 280px;
+
+  background: #00ffcc;
+
+  bottom: -80px;
+  right: -60px;
+
+  animation-delay: 4s;
+}
+
+@keyframes glowMove {
+
+  0% {
+    transform: translate(0,0);
+  }
+
+  50% {
+    transform: translate(30px,-20px);
+  }
+
+  100% {
+    transform: translate(0,0);
+  }
+}
+
+.stage-card-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.stage-card-icon {
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 28px;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.08);
+}
+
+.stage-card-name {
+
+  font-size: 16px;
+
+  letter-spacing: 2px;
+
+  opacity: .9;
+}
+
+.stage-card-price {
+
+  font-size: 26px;
+  font-weight: 800;
+
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.15);
+}
+
+.stage-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 90px;
+  right: 20px;
+  bottom: 0;
+
+  height: 1px;
+
+  background:
+    rgba(255,255,255,0.05);
 }
